@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holda - Skip The Line, Save Your Time</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #004e89;
+            --accent-color: #00a896;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #28a745;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top;
+        }
+
+        header.collapsed {
+            transform: translateY(-60%);
+            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        header.fully-collapsed {
+            transform: translateY(-90%);
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .navbar {
+            padding: 8px 0;
+        }
+
+        header.fully-collapsed .navbar {
+            padding: 5px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .logo h1 {
+            font-size: 1.4rem;
+        }
+
+        header.fully-collapsed .logo h1 {
+            font-size: 1.2rem;
+        }
+
+        header.collapsed .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        header.fully-collapsed .logo-icon {
+            font-size: 1.3rem;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .nav-links {
+            gap: 15px;
+        }
+
+        header.fully-collapsed .nav-links {
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s, font-size 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .nav-links a {
+            font-size: 0.9rem;
+        }
+
+        header.fully-collapsed .nav-links a {
+            font-size: 0.8rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .auth-buttons {
+            gap: 8px;
+        }
+
+        header.fully-collapsed .auth-buttons {
+            gap: 5px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        header.collapsed .btn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        header.fully-collapsed .btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #003a66;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 78, 137, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            z-index: 1001;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.collapsed .mobile-menu-btn,
+        header.fully-collapsed .mobile-menu-btn {
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        /* Mobile Navigation Collapse Animation */
+        @keyframes slideUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-30%);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-60%);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes slideUpFull {
+            0% {
+                transform: translateY(-60%);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-75%);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-90%);
+                opacity: 0.2;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        header.collapsing {
+            animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        header.fully-collapsing {
+            animation: slideUpFull 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            line-height: 1.2;
+        }
+
+        .hero-text h2 span {
+            color: var(--primary-color);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gray-color);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* How It Works Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .how-it-works {
+            background-color: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .step-card {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .step-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        /* Request Form */
+        .request-form {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .price-display {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .price-display h4 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-top: 5px;
+        }
+
+        /* User Types */
+        .user-types {
+            background-color: #f8f9fa;
+        }
+
+        .user-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .user-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-header {
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .skipper-header {
+            background-color: var(--secondary-color);
+        }
+
+        .sitter-header {
+            background-color: var(--accent-color);
+        }
+
+        .user-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .user-body {
+            padding: 25px;
+        }
+
+        .user-body ul {
+            list-style-type: none;
+        }
+
+        .user-body li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .user-body li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Pricing Example */
+        .pricing-example {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            border: 2px dashed var(--primary-color);
+        }
+
+        .pricing-example h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .price-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-item h4 {
+            margin-bottom: 10px;
+            color: var(--gray-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .promo-code {
+            background-color: #fff9db;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            border-left: 4px solid #ffd43b;
+        }
+
+        .promo-code h4 {
+            color: #e67700;
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-nav {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 80px 20px 20px;
+                z-index: 1000;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            .mobile-nav.active {
+                right: 0;
+            }
+            
+            .mobile-nav a {
+                padding: 15px 0;
+                border-bottom: 1px solid #eee;
+                text-decoration: none;
+                color: var(--dark-color);
+                font-weight: 600;
+                transition: all 0.3s ease;
+                display: block;
+            }
+            
+            .mobile-nav a:hover {
+                color: var(--primary-color);
+                padding-left: 10px;
+            }
+            
+            .mobile-auth-buttons {
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+            
+            .mobile-auth-buttons .btn {
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Mobile-specific header collapse styles */
+        @media (max-width: 768px) {
+            header {
+                transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            }
+            
+            header.collapsed {
+                transform: translateY(-70%);
+            }
+            
+            header.fully-collapsed {
+                transform: translateY(-95%);
+            }
+            
+            /* Unique closing animation for mobile */
+            @keyframes mobileCollapse {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                30% {
+                    transform: translateY(-20%) scale(0.98) rotateX(5deg);
+                    opacity: 0.9;
+                }
+                60% {
+                    transform: translateY(-50%) scale(0.95) rotateX(10deg);
+                    opacity: 0.7;
+                }
+                100% {
+                    transform: translateY(-70%) scale(0.92) rotateX(15deg);
+                    opacity: 0.5;
+                }
+            }
+            
+            @keyframes mobileFullCollapse {
+                0% {
+                    transform: translateY(-70%) scale(0.92) rotateX(15deg);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: translateY(-85%) scale(0.88) rotateX(20deg);
+                    opacity: 0.3;
+                }
+                100% {
+                    transform: translateY(-95%) scale(0.85) rotateX(25deg);
+                    opacity: 0.1;
+                }
+            }
+            
+            header.mobile-collapsing {
+                animation: mobileCollapse 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            }
+            
+            header.mobile-fully-collapsing {
+                animation: mobileFullCollapse 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-user-clock logo-icon"></i>
+                    <h1>Holda</h1>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#request">Request a Spot</a></li>
+                    <li><a href="#user-types">For Users</a></li>
+                </ul>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Log In</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation (Side Panel) -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#request">Request a Spot</a>
+        <a href="#user-types">For Users</a>
+        <div class="mobile-auth-buttons">
+            <button class="btn btn-outline" id="mobileLoginBtn">Log In</button>
+            <button class="btn btn-primary" id="mobileSignupBtn">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Skip The Line, <span>Save Your Time</span></h2>
+                    <p>Holda connects busy people with line sitters across South Africa. Save hours waiting in lines at restaurants, government offices, events, and more. All payments in ZAR.</p>
+                    <div class="hero-buttons">
+                        <a href="#request" class="btn btn-primary">Request a Line Sitter</a>
+                        <a href="#user-types" class="btn btn-outline">Become a Sitter</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="People waiting in line">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-padding how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Holda Works</h2>
+                <p>Our platform makes skipping lines simple and convenient for everyone</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>1. Request a Spot</h3>
+                    <p>Open Holda app or website and request a spot at your desired location. Specify where, when, and how long you need someone to wait.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>2. Choose a Sitter</h3>
+                    <p>Browse available line sitters, see their ratings and estimated wait times, then select one that best fits your needs.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>3. Sitter Waits in Line</h3>
+                    <p>Your line sitter waits in line at the specified location. You can track their location in real-time via the app.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>4. Get Notified & Arrive</h3>
+                    <p>When it's almost your turn, you'll receive a notification. Arrive just in time to take your spot in the front of the line.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Form Section -->
+    <section class="section-padding" id="request">
+        <div class="container">
+            <div class="section-title">
+                <h2>Request a Line Sitter</h2>
+                <p>Fill out the form below to hire a line sitter. You can also order via WhatsApp</p>
+            </div>
+            
+            <div class="request-form">
+                <form id="lineSitterForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="venue">Venue/Location *</label>
+                            <input type="text" id="venue" class="form-control" placeholder="e.g., Home Affairs Pretoria, McDonald's Sandton" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Full Address *</label>
+                            <input type="text" id="address" class="form-control" placeholder="Street address, city" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date *</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Start Time *</label>
+                            <input type="time" id="time" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">Estimated Wait Time (Hours) *</label>
+                        <select id="duration" class="form-control" required>
+                            <option value="">Select duration</option>
+                            <option value="1">1 hour (R120-180)</option>
+                            <option value="2">2 hours (R240-360)</option>
+                            <option value="3">3 hours (R360-540)</option>
+                            <option value="4">4 hours (R480-720)</option>
+                            <option value="5">5+ hours (Custom pricing)</option>
+                        </select>
+                        <p class="form-note">Prices vary based on location and demand. Final price determined by the sitter.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Additional Notes/Instructions</label>
+                        <textarea id="notes" class="form-control" rows="3" placeholder="Any special instructions for the sitter..."></textarea>
+                    </div>
+                    
+                    <div class="price-display">
+                        <h4>Estimated Cost</h4>
+                        <div class="price-amount">R 0.00</div>
+                        <p class="form-note">20% service fee included. Sitter receives 80% of the payment.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="payment">Payment Method *</label>
+                        <select id="payment" class="form-control" required>
+                            <option value="">Select payment method</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="eft">EFT/Bank Transfer</option>
+                            <option value="cash">Cash on Arrival</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block" style="width: 100%; padding: 15px;">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                        
+                        <a href="#" id="whatsappOrder" class="btn btn-whatsapp btn-block" style="width: 100%; margin-top: 15px; padding: 15px;">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Types Section -->
+    <section class="section-padding user-types" id="user-types">
+        <div class="container">
+            <div class="section-title">
+                <h2>For Everyone</h2>
+                <p>Holda serves two types of users - those who want to skip lines and those who want to earn money by waiting</p>
+            </div>
+            
+            <div class="user-cards">
+                <div class="user-card">
+                    <div class="user-header skipper-header">
+                        <h3>Line Skippers</h3>
+                        <p>For people who value their time</p>
+                    </div>
+                    <div class="user-body">
+                        <ul>
+                            <li>Request a line sitter at any popular venue</li>
+                            <li>Track your sitter in real-time via GPS</li>
+                            <li>Get notified when it's your turn</li>
+                            <li>Secure payments with Stripe integration</li>
+                            <li>No hidden fees - all prices in ZAR</li>
+                            <li>Available 24/7 across South Africa</li>
+                        </ul>
+                        <a href="#request" class="btn btn-secondary" style="margin-top: 20px; width: 100%;">Skip a Line Now</a>
+                    </div>
+                </div>
+                
+                <div class="user-card">
+                    <div class="user-header sitter-header">
+                        <h3>Line Sitters</h3>
+                        <p>For people who want flexible earnings</p>
+                    </div>
+                    <div class="user-body">
+                        <ul>
+                            <li>Earn money by waiting in line for others</li>
+                            <li>Set your own hours and choose jobs</li>
+                            <li>Get paid per hour - keep 80% of earnings</li>
+                            <li>Extra pay for wait times over 15 minutes</li>
+                            <li>Work at popular venues across SA</li>
+                            <li>Flexible schedule - work when you want</li>
+                        </ul>
+                        <button class="btn btn-primary" id="becomeSitterBtn" style="margin-top: 20px; width: 100%;">Become a Line Sitter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Example -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="pricing-example">
+                <h3>Pricing Example</h3>
+                <p>If a line sitter charges <strong>R150</strong> for holding a spot:</p>
+                
+                <div class="price-breakdown">
+                    <div class="price-item">
+                        <h4>Holda Service Fee (20%)</h4>
+                        <div class="price-amount">R 30</div>
+                    </div>
+                    
+                    <div class="price-item">
+                        <h4>Sitter Receives (80%)</h4>
+                        <div class="price-amount">R 120</div>
+                    </div>
+                </div>
+                
+                <div class="promo-code">
+                    <h4>Limited Time Offer</h4>
+                    <p>Use promo code <strong>HOLDA20</strong> for 20% off your first spot request!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Holda</h3>
+                    <p>Skip lines across South Africa. Save time while creating flexible earning opportunities for others.</p>
+                    <p>All transactions in South African Rand (ZAR).</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#request">Request a Spot</a></li>
+                        <li><a href="#user-types">Become a Sitter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Popular Locations</h3>
+                    <ul>
+                        <li>Home Affairs Offices</li>
+                        <li>Popular Restaurants</li>
+                        <li>Nightclubs & Bars</li>
+                        <li>Sporting Events</li>
+                        <li>Concert Venues</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 087 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@holda.co.za</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Johannesburg, South Africa</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Holda. All rights reserved. | Designed for South Africa</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <h2>Log In to Holda</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+                </div>
+                
+                <p style="text-align: center;">Don't have an account? <a href="#" id="switchToSignup">Sign up here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeSignupModal">&times;</button>
+            <h2>Sign Up for Holda</h2>
+            <form id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" placeholder="John" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userType">I want to:</label>
+                    <select id="userType" class="form-control" required>
+                        <option value="">Select option</option>
+                        <option value="skipper">Skip Lines (Hire a Sitter)</option>
+                        <option value="sitter">Wait in Lines (Become a Sitter)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </div>
+                
+                <p style="text-align: center;">Already have an account? <a href="#" id="switchToLogin">Log in here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile header collapse functionality
+        let lastScrollTop = 0;
+        let scrollTimer = null;
+        let isMobile = window.innerWidth <= 768;
+        const header = document.getElementById('header');
+        
+        // Check if mobile on resize
+        window.addEventListener('resize', () => {
+            isMobile = window.innerWidth <= 768;
+            if (!isMobile) {
+                // Reset header state when switching to desktop
+                header.classList.remove('collapsed', 'fully-collapsed', 'mobile-collapsing', 'mobile-fully-collapsing');
+            }
+        });
+
+        // Scroll-based header collapse for mobile
+        window.addEventListener('scroll', () => {
+            if (!isMobile) return;
+            
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Clear existing timer
+            if (scrollTimer) {
+                clearTimeout(scrollTimer);
+            }
+            
+            // Set new timer to handle scroll end
+            scrollTimer = setTimeout(() => {
+                handleScrollEnd(scrollTop);
+            }, 150);
+            
+            // Handle immediate scroll behavior
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down - start collapsing
+                if (!header.classList.contains('collapsed') && !header.classList.contains('fully-collapsed')) {
+                    header.classList.add('mobile-collapsing');
+                    setTimeout(() => {
+                        header.classList.remove('mobile-collapsing');
+                        header.classList.add('collapsed');
+                    }, 800);
+                }
+            } else if (scrollTop < lastScrollTop && scrollTop < 200) {
+                // Scrolling up - expand header
+                if (header.classList.contains('fully-collapsed')) {
+                    header.classList.remove('fully-collapsed');
+                    header.classList.add('collapsed');
+                } else if (header.classList.contains('collapsed')) {
+                    header.classList.remove('collapsed');
+                }
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        function handleScrollEnd(scrollTop) {
+            if (!isMobile) return;
+            
+            // If scrolled significantly and header is partially collapsed, fully collapse it
+            if (scrollTop > 300 && header.classList.contains('collapsed')) {
+                header.classList.add('mobile-fully-collapsing');
+                setTimeout(() => {
+                    header.classList.remove('mobile-fully-collapsing');
+                    header.classList.remove('collapsed');
+                    header.classList.add('fully-collapsed');
+                }, 1000);
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (mobileNav.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // Modal functionality
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+        const mobileSignupBtn = document.getElementById('mobileSignupBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const closeSignupModal = document.getElementById('closeSignupModal');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const becomeSitterBtn = document.getElementById('becomeSitterBtn');
+
+        // Open login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            // Close mobile menu
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('mobileMenuBtn').querySelector('i').className = 'fas fa-bars';
+        });
+
+        // Open signup modal
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileSignupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            // Close mobile menu
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('mobileMenuBtn').querySelector('i').className = 'fas fa-bars';
+        });
+
+        becomeSitterBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            // Pre-select "Become a Sitter" option
+            document.getElementById('userType').value = 'sitter';
+        });
+
+        // Close modals
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        closeSignupModal.addEventListener('click', () => {
+            signupModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Switch between login and signup modals
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Form submission handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            alert(`Login functionality will be connected to backend.\nEmail: ${email}`);
+            loginModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const userType = document.getElementById('userType').value;
+            alert(`Signup functionality will be connected to backend.\nName: ${firstName}\nAccount Type: ${userType}`);
+            signupModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Line sitter request form
+        document.getElementById('lineSitterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const venue = document.getElementById('venue').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const duration = document.getElementById('duration').value;
+            
+            alert(`Request submitted successfully!\n\nVenue: ${venue}\nDate: ${date}\nTime: ${time}\nDuration: ${duration} hour(s)\n\nA line sitter will be assigned to you shortly.`);
+            
+            // Reset form
+            this.reset();
+            updatePriceDisplay(0);
+        });
+
+        // WhatsApp order functionality
+        document.getElementById('whatsappOrder').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const venue = document.getElementById('venue').value;
+            const address = document.getElementById('address').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const duration = document.getElementById('duration').value;
+            const notes = document.getElementById('notes').value;
+            
+            if (!venue || !address || !date || !time || !duration) {
+                alert('Please fill in all required fields before ordering via WhatsApp.');
+                return;
+            }
+            
+            // Format date for display
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-ZA', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Create WhatsApp message
+            const message = `Hello Holda! I'd like to request a line sitter:\n\n` +
+                           `📍 Venue: ${venue}\n` +
+                           `🏠 Address: ${address}\n` +
+                           `📅 Date: ${formattedDate}\n` +
+                           `⏰ Time: ${time}\n` +
+                           `⏳ Estimated Wait: ${duration} hour(s)\n` +
+                           `📝 Notes: ${notes || 'None'}\n\n` +
+                           `Please assign a sitter for me. Thank you!`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // WhatsApp URL (using South African country code +27)
+            const whatsappUrl = `https://wa.me/27123456789?text=${encodedMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Update price based on duration selection
+        document.getElementById('duration').addEventListener('change', function() {
+            const duration = parseInt(this.value);
+            let price = 0;
+            
+            // Price calculation (in ZAR)
+            if (duration === 1) price = 150;
+            else if (duration === 2) price = 300;
+            else if (duration === 3) price = 450;
+            else if (duration === 4) price = 600;
+            else if (duration === 5) price = 800;
+            
+            updatePriceDisplay(price);
+        });
+
+        function updatePriceDisplay(price) {
+            const priceElement = document.querySelector('.price-amount');
+            if (price > 0) {
+                priceElement.textContent = `R ${price.toFixed(2)}`;
+            } else {
+                priceElement.textContent = `R 0.00`;
+            }
+        }
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Set default time to next hour
+        const nextHour = new Date();
+        nextHour.setHours(nextHour.getHours() + 1);
+        const timeString = nextHour.getHours().toString().padStart(2, '0') + ':00';
+        document.getElementById('time').value = timeString;
+
+        // Initialize price display
+        updatePriceDisplay(0);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileNav = document.getElementById('mobileNav');
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                        document.getElementById('mobileMenuBtn').querySelector('i').className = 'fas fa-bars';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
